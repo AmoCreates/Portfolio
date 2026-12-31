@@ -79,7 +79,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div className="space-y-2">
                 <div className="flex items-center gap-2 font-mono text-xs">
                   <span className="px-2.5 py-0.5 rounded-full border border-[#FF0D4A]/40 text-[#FF0D4A] uppercase font-bold tracking-wider">
-                    {project.category}
+                    {project.categories.join(" / ")}
                   </span>
                   {project.featured && (
                     <span className="px-2.5 py-0.5 rounded-full border border-white/20 text-white/70 uppercase font-bold tracking-wider">

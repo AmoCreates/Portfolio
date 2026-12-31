@@ -14,15 +14,11 @@ export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const categories = ["All", "Real-Time", "AI & Cloud", "Full-Stack"];
+  const categories = ["All", "Realtime", "AI & Cloud", "Full Stack", "Frontend"];
 
   const filteredProjects = portfolioData.projects.filter((p) => {
     if (selectedCategory === "All") return true;
-    if (selectedCategory === "Real-Time") return p.category === "Real-Time";
-    if (selectedCategory === "AI & Cloud") return p.category === "AI & Cloud";
-    if (selectedCategory === "Full-Stack")
-      return p.category === "Full-Stack" || p.category === "E-Commerce & Frontend";
-    return true;
+    return p.categories.includes(selectedCategory as (typeof p.categories)[number]);
   });
   const projectIds = filteredProjects.map((project) => project.id).join("|");
 
@@ -240,7 +236,7 @@ export function ProjectsSection() {
                       style={{ color: theme.muted }}
                       className="block mb-5 text-[11px] font-mono font-bold tracking-[.16em] uppercase"
                     >
-                      {project.category} / PRODUCTION
+                      {project.categories.join(" / ")} / PRODUCTION
                     </span>
 
                     <h3

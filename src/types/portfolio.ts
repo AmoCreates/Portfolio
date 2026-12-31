@@ -1,4 +1,4 @@
-export type ProjectCategory = "All" | "Full-Stack" | "Real-Time" | "AI & Cloud" | "E-Commerce & Frontend";
+export type ProjectCategory = "All" | "Realtime" | "AI & Cloud" | "Full Stack" | "Frontend";
 
 export interface TechStackItem {
   name: string;
@@ -27,7 +27,7 @@ export interface Project {
   slug: string;
   title: string;
   tagLine: string;
-  category: ProjectCategory;
+  categories: Exclude<ProjectCategory, "All">[];
   description: string;
   fullDescription: string;
   featured: boolean;
